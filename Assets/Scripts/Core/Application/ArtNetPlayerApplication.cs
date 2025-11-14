@@ -95,19 +95,24 @@ public class ArtNetPlayerApplication : ApplicationBase
         loadingUI.Hide();
         
         endTime = data.Duration;
-        
+
         if (data != null)
         {
             // initialize visualizer
-            // TODO: 今後ファイルに使用Universe数を格納するようにする。
-            const int maxUniverseNum = 32;
+            // Get the actual max universe number from the data
+            int maxUniverseNum = artNetPlayer.GetMaxUniverseNumber();
+
+            // Ensure we have at least 1 universe
+            if (maxUniverseNum < 1)
+                maxUniverseNum = 1;
+
             visualizer.Initialize(maxUniverseNum);
-            
+
             // initialize player
             playerUI.Initialize(endTime);
             playerUI.SetAsPlayVisual();
             playState = PlayState.Pausing;
-        
+
             // initialize buffers
             artNetPlayer.Initialize(maxUniverseNum);
 

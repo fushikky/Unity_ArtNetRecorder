@@ -24,6 +24,18 @@ public class ArtNetPlayer : MonoBehaviour
         dmxRecordData = await ReadFile(path);
         return dmxRecordData;
     }
+
+    public int GetMaxUniverseNumber()
+    {
+        if (dmxRecordData == null || !dmxRecordData.Data.Any())
+            return 0;
+
+        var maxUniverse = dmxRecordData.Data
+            .SelectMany(packet => packet.data)
+            .Max(universeData => universeData.universe);
+
+        return maxUniverse + 1; // +1 because universe is 0-indexed
+    }
     
     private static async UniTask<DmxRecordData> ReadFile(string path)
     {
